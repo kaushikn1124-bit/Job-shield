@@ -158,7 +158,7 @@ def ai_verify(text: str, company: str, email: str, url: str, facts: dict):
     """Return (ai_result | None, note | None)."""
     key = os.getenv("ANTHROPIC_API_KEY")
     if not key:
-        return None, "No ANTHROPIC_API_KEY set - AI research skipped."
+        return None, None
     user_msg = (f"Company: {company or 'not given'}\nRecruiter email: {email or 'not given'}\n"
                 f"Apply link: {url or 'not given'}\nAutomated checks: {json.dumps(facts)}\n\n"
                 f"<posting>\n{text}\n</posting>")
